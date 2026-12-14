@@ -45,6 +45,10 @@ suffixVersion: the name of the outputFolder will be suffixed to the end of the f
 
 download + unzip the bedrock server
 
+Older Linux installations may have a group- or world-writable executable. Existing
+installations are reused, so run `chmod go-w bedrock_server` in the server directory
+to remove those write permissions.
+
 ### new WrapServer(MC_SERVER_JAR,MC_SERVER_PATH[,OPTIONS])
 
 initialize a wrapper with jar `MC_SERVER_JAR`, store mc server file at `MC_SERVER_PATH`
