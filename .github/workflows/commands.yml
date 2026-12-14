@@ -11,9 +11,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Check out repository
-      uses: actions/checkout@v3
+      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
     - name: Run command handlers
-      uses: PrismarineJS/prismarine-repo-actions@master
+      uses: PrismarineJS/prismarine-repo-actions@8595996654fa9aae9156a8ba6377fa1408f8f602
       with:
         # NOTE: You must specify a Personal Access Token (PAT) with repo access here. While you can use the default GITHUB_TOKEN, actions taken with it will not trigger other actions, so if you have a CI workflow, commits created by this action will not trigger it.
         token: ${{ secrets.PAT_PASSWORD }}
