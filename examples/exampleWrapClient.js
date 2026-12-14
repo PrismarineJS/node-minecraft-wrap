@@ -1,21 +1,28 @@
 #!/usr/bin/env node
 
 const WrapClient = require('../').WrapClient
+const fs = require('fs')
 const path = require('path')
+const { isatty } = require('tty')
 
-if (process.argv.length < 0) {
-  console.log('Usage : node exampleWrapClient.js [<minecraft dir>] [<version>] [<username>] [<password>] [<stop>]')
-  process.exit(0)
+const args = process.argv.slice(2)
+if (args[0] === '--password-stdin') {
+  args.shift()
+  if (!args[2] || args.length > 4 || isatty(0)) {
+    console.error('Usage: runMinecraft --password-stdin <minecraft dir> <version> <username> [stop] < password-file')
+    process.exit(1)
+  }
+  const password = fs.readFileSync(0, 'utf8').replace(/\r?\n$/, '')
+  if (!password) {
+    console.error('Expected a password on stdin')
+    process.exit(1)
+  }
+  args.splice(3, 0, password)
 }
 
-const version = process.argv[3]
-const dir = process.argv[2] ? path.isAbsolute(process.argv[2]) ? process.argv[2] : path.join(process.cwd(), process.argv[2]) : null
-
-const vClient = new WrapClient(dir, version)
-const username = process.argv[4]
-const password = process.argv[5]
-const stop = process.argv[6]
-
+const [dir, version, username, password, stop] = args
+const clientPath = dir && !path.isAbsolute(dir) ? path.join(process.cwd(), dir) : dir
+const vClient = new WrapClient(clientPath, version)
 vClient.on('line', function (line) {
   console.log(line)
 })

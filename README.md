@@ -18,6 +18,18 @@ npm install -g minecraft-wrap
 
 ```
 downloadMinecraft 1.8.8 1.8.8.jar server
+```
+
+To keep the password out of the command line, pass it through a pipe or redirect a file.
+
+```sh
+runMinecraft --password-stdin .minecraft 1.8.8 player < password-file
+```
+
+The command reads until EOF and removes one trailing newline. An optional `stop` argument follows the username.
+The existing positional form is also supported.
+
+```
 runMinecraft [<minecraft dir>] [<version>] [<username>] [<password>] [<stop>]
 ```
 
