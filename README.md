@@ -84,6 +84,8 @@ create a client wrapper instance
 * using `clientPath` as minecraft directory (or the default os specific path if undefined)
 * with minecraft version `version` (or the version of the selected profile if undefined)
 
+Only trusted users should have write access to the Minecraft directory because Java loads classes and native libraries from it.
+
 #### WrapClient.prepare()
 
 prepare all the files requires for the minecraft client in the minecraft directory.
