@@ -77,12 +77,15 @@ write `line` to the server.
 
 the Wrap instance emit that event when the server write a line
 
-### new WrapClient(clientPath,version)
+### new WrapClient(clientPath,version,[maxMem],[doneRegex],[options])
 
 create a client wrapper instance
 
 * using `clientPath` as minecraft directory (or the default os specific path if undefined)
 * with minecraft version `version` (or the version of the selected profile if undefined)
+* `options.gameDir` : directory the game runs in (saves, options), defaults to `clientPath`
+* `options.javaPath` : java executable to use, defaults to `java`
+* `options.os` : `linux`, `osx` or `windows`, defaults to the current platform
 
 #### WrapClient.prepare()
 
