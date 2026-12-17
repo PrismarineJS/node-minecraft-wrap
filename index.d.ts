@@ -34,11 +34,25 @@ export class WrapServer extends EventEmitter {
   on(event: "line", listener: (line: string) => void): this;
 }
 
+export interface WrapClientOptions {
+  /** Directory the game runs in (saves, options...). Defaults to clientPath. */
+  gameDir?: string;
+  /** Java executable to use. Defaults to `java`. */
+  javaPath?: string;
+  /** Platform to download libraries for. Defaults to the current platform. */
+  os?: "linux" | "osx" | "windows";
+}
+
 export class WrapClient extends EventEmitter {
-  constructor(clientPath: string, version: string, maxMem?: number, doneRegex?: RegExp);
+  constructor(clientPath: string, version: string, maxMem?: number, doneRegex?: RegExp, options?: WrapClientOptions);
 
   prepare(): Promise<void>;
   auth(username: string, password: string): Promise<void>;
+  /**
+   * Set the authentication information directly. Pass `userType` "msa" for a
+   * microsoft account token: the client turns off online services for "legacy".
+   */
+  setAuthInfo(playerName: string, uuid: string, accessToken: string, userProperties?: object, userType?: "legacy" | "msa"): void;
   start(): void;
   stop(): void;
 }
