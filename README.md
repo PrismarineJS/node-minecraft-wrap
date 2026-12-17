@@ -100,10 +100,11 @@ If these parameters are undefined, the selected user in the profile is used
 
 return a promise
 
-#### WrapClient.setAuthInfo(playerName,uuid,accessToken,userProperties)
+#### WrapClient.setAuthInfo(playerName,uuid,accessToken,userProperties,[userType])
 
 set the authentication information directly without contacting the mojang servers.
 `playerName`, `uuid`, `accessToken` and `userProperties` need to be provided.
+`userType` defaults to `legacy`, pass `msa` for a microsoft account token (for example from prismarine-auth).
 
 #### WrapClient.start()
 
